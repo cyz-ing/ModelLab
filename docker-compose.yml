@@ -1,0 +1,26 @@
+# 本地一键启动 SQL Server 2022 的配置文件
+# 常用命令（在仓库根目录执行）：
+#   启动：docker compose up -d
+#   停止：docker compose stop
+#   查看状态：docker compose ps
+
+services:
+  sqlserver:
+    # 使用微软官方中国区镜像源（比 mcr.microsoft.com 在国内拉取更稳定）
+    image: mcr.azure.cn/mssql/server:2022-latest
+    container_name: modellab-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      # SQL Server 强制要求 SA 密码至少 8 位且包含大小写字母、数字、符号中的 3 类
+      MSSQL_SA_PASSWORD: "ModelLab123!"
+      # 开发免费版（Developer），支持 SQL Server 完整功能
+      MSSQL_PID: "Developer"
+    ports:
+      # 把容器里的 1433 端口映射到本机 1433 端口
+      - "1433:1433"
+    volumes:
+      # 数据持久化：删掉/重启容器后数据库里的数据不会丢
+      - sqlserver_data:/var/opt/mssql
+
+volumes:
+  sqlserver_data:

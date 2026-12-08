@@ -1,0 +1,12 @@
+# Python 虚拟环境（不要提交到 Git，每个人在自己电脑建）
+.venv/
+
+# Python 运行时自动生成的字节码缓存
+__pycache__/
+*.pyc
+
+# 本机真实数据库账号密码（只提交 .env.example 模板）
+.env
+
+# macOS 系统垃圾文件
+.DS_Store

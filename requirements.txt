@@ -1,0 +1,5 @@
+# 项目 Python 依赖清单（类比 Java 的 pom.xml）
+# 安装命令：pip install -r requirements.txt
+python-dotenv
+pymssql
+streamlit
